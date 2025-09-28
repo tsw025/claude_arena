@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom transitions for battle states */
+.battle-transition {
+  transition: all 1.5s ease-in-out;
+}
+
+/* Health bar animations */
+.health-bar {
+  transition: width 0.5s ease-out;
+}
+
+/* Pulsing animation for active battles */
+@keyframes battle-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.battle-active {
+  animation: battle-pulse 2s ease-in-out infinite;
+}
+
+/* Loading spinner */
+.spinner {
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

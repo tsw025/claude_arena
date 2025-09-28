@@ -1,0 +1,405 @@
+openapi: 3.0.0
+info:
+  title: Tournament Bracket Viewer API
+  description: HATEOAS API for managing tournament battles and bracket progression
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8000
+    description: Development server
+
+paths:
+  /:
+    get:
+      summary: Get tournament bracket overview
+      description: Returns current tournament state with available actions
+      responses:
+        '200':
+          description: Tournament bracket with HATEOAS links
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentResponse'
+
+  /battles/{battle_id}:
+    get:
+      summary: Get battle details
+      description: Returns specific battle with current state and available actions
+      parameters:
+        - name: battle_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique battle identifier
+      responses:
+        '200':
+          description: Battle details with HATEOAS links
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BattleResponse'
+        '404':
+          description: Battle not found
+
+  /battles/{battle_id}/start:
+    post:
+      summary: Start a battle
+      description: Initiates automated combat between two AI colleagues
+      parameters:
+        - name: battle_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Battle started successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BattleResponse'
+        '400':
+          description: Battle cannot be started (already completed, etc.)
+        '404':
+          description: Battle not found
+
+  /battles/{battle_id}/status:
+    get:
+      summary: Get real-time battle status
+      description: Returns current battle progress for live updates
+      parameters:
+        - name: battle_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Current battle status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BattleStatusResponse'
+        '404':
+          description: Battle not found
+
+  /tournament/reset:
+    post:
+      summary: Reset tournament
+      description: Creates new tournament with fresh 8-player bracket
+      responses:
+        '200':
+          description: Tournament reset successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentResponse'
+
+components:
+  schemas:
+    TournamentResponse:
+      type: object
+      required:
+        - tournament
+        - _links
+      properties:
+        tournament:
+          $ref: '#/components/schemas/Tournament'
+        _links:
+          $ref: '#/components/schemas/TournamentLinks'
+
+    Tournament:
+      type: object
+      required:
+        - id
+        - name
+        - status
+        - current_round
+        - colleagues
+        - battles
+      properties:
+        id:
+          type: string
+          example: "tournament_001"
+        name:
+          type: string
+          example: "AI Colleague Championship"
+        status:
+          type: string
+          enum: ["setup", "in_progress", "completed"]
+          example: "in_progress"
+        current_round:
+          type: string
+          enum: ["quarterfinals", "semifinals", "finals"]
+          example: "quarterfinals"
+        colleagues:
+          type: array
+          items:
+            $ref: '#/components/schemas/AIColleague'
+          minItems: 8
+          maxItems: 8
+        battles:
+          type: object
+          properties:
+            quarterfinals:
+              type: array
+              items:
+                $ref: '#/components/schemas/Battle'
+              minItems: 4
+              maxItems: 4
+            semifinals:
+              type: array
+              items:
+                $ref: '#/components/schemas/Battle'
+              minItems: 2
+              maxItems: 2
+            finals:
+              type: array
+              items:
+                $ref: '#/components/schemas/Battle'
+              minItems: 1
+              maxItems: 1
+        winner:
+          $ref: '#/components/schemas/AIColleague'
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+
+    AIColleague:
+      type: object
+      required:
+        - id
+        - name
+        - base_hp
+        - base_attack
+        - base_defense
+        - current_hp
+        - current_stamina
+        - state
+      properties:
+        id:
+          type: string
+          example: "akalanka"
+        name:
+          type: string
+          example: "akalanka"
+          enum: ["akalanka", "deleema", "deshan", "dulaj", "gayan", "hasindu", "heshan", "ishan", "krishan", "moiz", "ravindu", "shashika"]
+        base_hp:
+          type: integer
+          minimum: 1
+          example: 95
+        base_attack:
+          type: integer
+          minimum: 0
+          example: 22
+        base_defense:
+          type: integer
+          minimum: 0
+          example: 8
+        current_hp:
+          type: integer
+          minimum: 0
+          example: 95
+        current_stamina:
+          type: integer
+          minimum: 0
+          example: 50
+        state:
+          type: string
+          enum: ["normal", "victorious", "defeated"]
+          example: "normal"
+
+    Battle:
+      type: object
+      required:
+        - id
+        - round
+        - position
+        - colleague_1
+        - colleague_2
+        - status
+      properties:
+        id:
+          type: string
+          example: "battle_q1"
+        round:
+          type: string
+          enum: ["quarterfinals", "semifinals", "finals"]
+          example: "quarterfinals"
+        position:
+          type: integer
+          minimum: 0
+          example: 0
+        colleague_1:
+          $ref: '#/components/schemas/AIColleague'
+        colleague_2:
+          $ref: '#/components/schemas/AIColleague'
+        status:
+          type: string
+          enum: ["pending", "in_progress", "completed"]
+          example: "pending"
+        winner:
+          $ref: '#/components/schemas/AIColleague'
+          nullable: true
+        battle_log:
+          type: array
+          items:
+            $ref: '#/components/schemas/BattleEvent'
+        created_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+
+    BattleEvent:
+      type: object
+      required:
+        - id
+        - battle_id
+        - sequence
+        - actor
+        - action_type
+        - value
+      properties:
+        id:
+          type: string
+          example: "event_001"
+        battle_id:
+          type: string
+          example: "battle_q1"
+        sequence:
+          type: integer
+          minimum: 0
+          example: 1
+        actor:
+          $ref: '#/components/schemas/AIColleague'
+        action_type:
+          type: string
+          enum: ["attack", "defend", "take_damage", "stamina_change"]
+          example: "attack"
+        target:
+          $ref: '#/components/schemas/AIColleague'
+        value:
+          type: integer
+          minimum: 0
+          example: 15
+        result_hp:
+          type: integer
+          minimum: 0
+          example: 80
+        result_stamina:
+          type: integer
+          minimum: 0
+          example: 35
+        timestamp:
+          type: string
+          format: date-time
+
+    BattleResponse:
+      type: object
+      required:
+        - battle
+        - _links
+      properties:
+        battle:
+          $ref: '#/components/schemas/Battle'
+        _links:
+          $ref: '#/components/schemas/BattleLinks'
+
+    BattleStatusResponse:
+      type: object
+      required:
+        - battle_id
+        - status
+        - progress
+        - _links
+      properties:
+        battle_id:
+          type: string
+          example: "battle_q1"
+        status:
+          type: string
+          enum: ["pending", "in_progress", "completed"]
+          example: "in_progress"
+        progress:
+          type: object
+          properties:
+            current_event:
+              type: integer
+              example: 5
+            total_events:
+              type: integer
+              example: 12
+            colleague_1_hp:
+              type: integer
+              example: 65
+            colleague_2_hp:
+              type: integer
+              example: 42
+        _links:
+          $ref: '#/components/schemas/BattleStatusLinks'
+
+    TournamentLinks:
+      type: object
+      properties:
+        self:
+          $ref: '#/components/schemas/Link'
+        battles:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+        available_battles:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+          description: "Battles that can be started"
+        reset:
+          $ref: '#/components/schemas/Link'
+
+    BattleLinks:
+      type: object
+      properties:
+        self:
+          $ref: '#/components/schemas/Link'
+        tournament:
+          $ref: '#/components/schemas/Link'
+        start:
+          $ref: '#/components/schemas/Link'
+          description: "Present only if battle can be started"
+        status:
+          $ref: '#/components/schemas/Link'
+
+    BattleStatusLinks:
+      type: object
+      properties:
+        self:
+          $ref: '#/components/schemas/Link'
+        battle:
+          $ref: '#/components/schemas/Link'
+        tournament:
+          $ref: '#/components/schemas/Link'
+
+    Link:
+      type: object
+      required:
+        - href
+      properties:
+        href:
+          type: string
+          example: "/battles/battle_q1"
+        method:
+          type: string
+          enum: ["GET", "POST", "PUT", "DELETE"]
+          default: "GET"
+          example: "GET"
+        title:
+          type: string
+          example: "Start Battle"

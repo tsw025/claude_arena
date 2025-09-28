@@ -49,25 +49,25 @@
 
 ## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
 **CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
-- [ ] T004 [P] Contract test POST /api/users in tests/contract/test_users_post.py
-- [ ] T005 [P] Contract test GET /api/users/{id} in tests/contract/test_users_get.py
-- [ ] T006 [P] Integration test user registration in tests/integration/test_registration.py
-- [ ] T007 [P] Integration test auth flow in tests/integration/test_auth.py
+- [ ] T004 [P] Game logic unit tests (separated from presentation)
+- [ ] T005 [P] HATEOAS response tests (verify all actions included)
+- [ ] T006 [P] Progressive enhancement tests (functionality without JS)
+- [ ] T007 [P] Visual feedback integration tests
 
 ## Phase 3.3: Core Implementation (ONLY after tests are failing)
-- [ ] T008 [P] User model in src/models/user.py
-- [ ] T009 [P] UserService CRUD in src/services/user_service.py
-- [ ] T010 [P] CLI --create-user in src/cli/user_commands.py
-- [ ] T011 POST /api/users endpoint
-- [ ] T012 GET /api/users/{id} endpoint
-- [ ] T013 Input validation
-- [ ] T014 Error handling and logging
+- [ ] T008 [P] Game logic layer (pure business rules, no presentation)
+- [ ] T009 [P] In-memory state management (simple data structures)
+- [ ] T010 [P] HATEOAS response builders (include all available actions)
+- [ ] T011 HTML forms and base functionality (no JS required)
+- [ ] T012 HTMX enhancements (progressive enhancement)
+- [ ] T013 Visual feedback components (loading, success, error states)
+- [ ] T014 Self-documenting code structure for demonstrations
 
 ## Phase 3.4: Integration
-- [ ] T015 Connect UserService to DB
-- [ ] T016 Auth middleware
-- [ ] T017 Request/response logging
-- [ ] T018 CORS and security headers
+- [ ] T015 Validate layer separation (no presentation in business logic)
+- [ ] T016 Verify HATEOAS completeness (all states have actions)
+- [ ] T017 Test progressive enhancement (base HTML functionality)
+- [ ] T018 Validate visual feedback coverage
 
 ## Phase 3.5: Polish
 - [ ] T019 [P] Unit tests for validation in tests/unit/test_validation.py
@@ -119,9 +119,11 @@ Task: "Integration test auth in tests/integration/test_auth.py"
 ## Validation Checklist
 *GATE: Checked by main() before returning*
 
-- [ ] All contracts have corresponding tests
-- [ ] All entities have model tasks
+- [ ] Game logic separated from presentation layer
+- [ ] No external dependencies (databases, complex frameworks)
+- [ ] HATEOAS responses include all available actions
+- [ ] Base functionality works without JavaScript
+- [ ] All state transitions provide visual feedback
+- [ ] Code structure optimized for demonstration clarity
 - [ ] All tests come before implementation
 - [ ] Parallel tasks truly independent
-- [ ] Each task specifies exact file path
-- [ ] No task modifies same file as another [P] task

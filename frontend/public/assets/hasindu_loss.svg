@@ -1,0 +1,6 @@
+<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100" height="100" fill="#fff0f0" stroke="#d9534f" stroke-width="2"/>
+  <text x="50" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24">😔</text>
+  <text x="50" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#d9534f">hasindu</text>
+  <text x="50" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#d9534f">loss</text>
+</svg>
