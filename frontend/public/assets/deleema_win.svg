@@ -1,0 +1,6 @@
+<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100" height="100" fill="#f0fff0" stroke="#5cb85c" stroke-width="2"/>
+  <text x="50" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24">🏆</text>
+  <text x="50" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#5cb85c">deleema</text>
+  <text x="50" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#5cb85c">win</text>
+</svg>

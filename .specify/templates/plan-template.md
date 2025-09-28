@@ -47,7 +47,13 @@
 ## Constitution Check
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **Minimal Viable Architecture**: No unnecessary abstraction layers or frameworks added
+- [ ] **In-Memory State Management**: No external databases or persistence layers introduced
+- [ ] **Clean Layer Separation**: Game logic separated from presentation concerns
+- [ ] **HATEOAS-Driven UI Discovery**: Server responses include all available actions
+- [ ] **Progressive Enhancement**: Base functionality works without JavaScript
+- [ ] **Visual Feedback Requirements**: All state transitions provide visual feedback
+- [ ] **Demonstration-Ready Code Clarity**: Code optimized for readability and live demos
 
 ## Project Structure
 
@@ -216,4 +222,4 @@ directories captured above]
 - [ ] Complexity deviations documented
 
 ---
-*Based on Constitution v2.1.1 - See `/memory/constitution.md`*
+*Based on Constitution v1.0.0 - See `.specify/memory/constitution.md`*
